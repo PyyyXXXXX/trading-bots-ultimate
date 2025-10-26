@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+
+# Environment variables
+.env
+*.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*.ipynb
+
+# ML Models
+models/*.pkl
+models/*.h5
+models/*.pt
+
+# Data
+data/
+*.csv
+*.xlsx
+
+# Temporary
+tmp/
+temp/
+*.tmp
+
+# Binance API (security)
+api_keys.txt
+secrets.txt
+

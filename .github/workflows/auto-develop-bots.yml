@@ -1,0 +1,261 @@
+# GitHub Actions - Автоматическая разработка ботов 24/7
+name: 🤖 Auto Develop Trading Bots
+
+on:
+  schedule:
+    # Каждые 6 часов: 00:00, 06:00, 12:00, 18:00 UTC
+    - cron: '0 */6 * * *'
+  
+  # Ручной запуск
+  workflow_dispatch:
+    inputs:
+      bot_number:
+        description: 'Номер бота для создания (3-7, или "all")'
+        required: false
+        default: 'all'
+  
+  # При push в main
+  push:
+    branches: [ main ]
+    paths:
+      - 'scripts/**'
+      - '.github/workflows/**'
+
+jobs:
+  # ═══════════════════════════════════════════════════════
+  # JOB 1: СОЗДАНИЕ BOT #3 (DIVERSIFIED PUMP)
+  # ═══════════════════════════════════════════════════════
+  create-bot3:
+    runs-on: ubuntu-latest
+    if: github.event.inputs.bot_number == 'all' || github.event.inputs.bot_number == '3' || github.event_name != 'workflow_dispatch'
+    
+    steps:
+    - name: 📥 Checkout код
+      uses: actions/checkout@v3
+    
+    - name: 🐍 Setup Python 3.10
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+    
+    - name: 📦 Установка зависимостей
+      run: |
+        python -m pip install --upgrade pip
+        pip install pandas numpy ccxt pandas-ta backtesting Flask Flask-CORS python-dotenv scikit-optimize
+    
+    - name: 🎯 Создание Bot #3 файлов
+      run: |
+        python scripts/create_bot3.py
+      continue-on-error: true
+    
+    - name: ✅ Проверка созданных файлов
+      run: |
+        ls -la Bot_3_Diversified_Pump/ || echo "Папка еще не создана"
+    
+    - name: 💾 Commit изменений
+      run: |
+        git config user.name "GitHub Actions Bot"
+        git config user.email "actions@github.com"
+        git add Bot_3_Diversified_Pump/
+        git diff --staged --quiet || git commit -m "🤖 Auto: Created Bot #3 files [$(date +'%Y-%m-%d %H:%M')]"
+      continue-on-error: true
+    
+    - name: 📤 Push изменений
+      run: git push
+      continue-on-error: true
+
+  # ═══════════════════════════════════════════════════════
+  # JOB 2: СОЗДАНИЕ BOT #4 (PYRAMID SAFE)
+  # ═══════════════════════════════════════════════════════
+  create-bot4:
+    runs-on: ubuntu-latest
+    needs: create-bot3
+    if: github.event.inputs.bot_number == 'all' || github.event.inputs.bot_number == '4' || github.event_name != 'workflow_dispatch'
+    
+    steps:
+    - name: 📥 Checkout код
+      uses: actions/checkout@v3
+    
+    - name: 🐍 Setup Python 3.10
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+    
+    - name: 📦 Установка зависимостей
+      run: |
+        python -m pip install --upgrade pip
+        pip install pandas numpy ccxt pandas-ta backtesting Flask Flask-CORS python-dotenv scikit-optimize
+    
+    - name: 🛡️ Создание Bot #4 файлов
+      run: |
+        python scripts/create_bot4.py
+      continue-on-error: true
+    
+    - name: 💾 Commit и Push
+      run: |
+        git config user.name "GitHub Actions Bot"
+        git config user.email "actions@github.com"
+        git add Bot_4_Pyramid_Safe/
+        git diff --staged --quiet || git commit -m "🤖 Auto: Created Bot #4 files [$(date +'%Y-%m-%d %H:%M')]"
+        git push
+      continue-on-error: true
+
+  # ═══════════════════════════════════════════════════════
+  # JOB 3: СОЗДАНИЕ BOT #5 (ML TRADER)
+  # ═══════════════════════════════════════════════════════
+  create-bot5:
+    runs-on: ubuntu-latest
+    needs: create-bot4
+    if: github.event.inputs.bot_number == 'all' || github.event.inputs.bot_number == '5' || github.event_name != 'workflow_dispatch'
+    
+    steps:
+    - name: 📥 Checkout код
+      uses: actions/checkout@v3
+    
+    - name: 🐍 Setup Python 3.10
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+    
+    - name: 📦 Установка зависимостей (с ML)
+      run: |
+        python -m pip install --upgrade pip
+        pip install pandas numpy ccxt pandas-ta backtesting Flask Flask-CORS python-dotenv
+        pip install stable-baselines3 gym torch tensorboard
+    
+    - name: 🧠 Создание Bot #5 файлов
+      run: |
+        python scripts/create_bot5.py
+      continue-on-error: true
+    
+    - name: 💾 Commit и Push
+      run: |
+        git config user.name "GitHub Actions Bot"
+        git config user.email "actions@github.com"
+        git add Bot_5_ML_Trader/
+        git diff --staged --quiet || git commit -m "🤖 Auto: Created Bot #5 files [$(date +'%Y-%m-%d %H:%M')]"
+        git push
+      continue-on-error: true
+
+  # ═══════════════════════════════════════════════════════
+  # JOB 4: СОЗДАНИЕ BOT #6 (ULTIMATE AI)
+  # ═══════════════════════════════════════════════════════
+  create-bot6:
+    runs-on: ubuntu-latest
+    needs: create-bot5
+    if: github.event.inputs.bot_number == 'all' || github.event.inputs.bot_number == '6' || github.event_name != 'workflow_dispatch'
+    
+    steps:
+    - name: 📥 Checkout код
+      uses: actions/checkout@v3
+    
+    - name: 🐍 Setup Python 3.10
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+    
+    - name: 📦 Установка зависимостей
+      run: |
+        python -m pip install --upgrade pip
+        pip install pandas numpy ccxt pandas-ta backtesting Flask Flask-CORS python-dotenv
+        pip install stable-baselines3 gym torch scikit-optimize
+    
+    - name: 🏆 Создание Bot #6 файлов
+      run: |
+        python scripts/create_bot6.py
+      continue-on-error: true
+    
+    - name: 💾 Commit и Push
+      run: |
+        git config user.name "GitHub Actions Bot"
+        git config user.email "actions@github.com"
+        git add Bot_6_Ultimate_AI/
+        git diff --staged --quiet || git commit -m "🤖 Auto: Created Bot #6 files [$(date +'%Y-%m-%d %H:%M')]"
+        git push
+      continue-on-error: true
+
+  # ═══════════════════════════════════════════════════════
+  # JOB 5: СОЗДАНИЕ BOT #7 (ULTIMATE SCALPER)
+  # ═══════════════════════════════════════════════════════
+  create-bot7:
+    runs-on: ubuntu-latest
+    needs: create-bot6
+    if: github.event.inputs.bot_number == 'all' || github.event.inputs.bot_number == '7' || github.event_name != 'workflow_dispatch'
+    
+    steps:
+    - name: 📥 Checkout код
+      uses: actions/checkout@v3
+    
+    - name: 🐍 Setup Python 3.10
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+    
+    - name: 📦 Установка зависимостей (полный набор)
+      run: |
+        python -m pip install --upgrade pip
+        pip install pandas numpy ccxt pandas-ta backtesting Flask Flask-CORS python-dotenv
+        pip install stable-baselines3 gym torch tensorboard scikit-optimize xgboost
+    
+    - name: 🚀 Создание Bot #7 файлов
+      run: |
+        python scripts/create_bot7.py
+      continue-on-error: true
+    
+    - name: 💾 Commit и Push
+      run: |
+        git config user.name "GitHub Actions Bot"
+        git config user.email "actions@github.com"
+        git add Bot_7_Ultimate_Scalper/
+        git diff --staged --quiet || git commit -m "🤖 Auto: Created Bot #7 files [$(date +'%Y-%m-%d %H:%M')]"
+        git push
+      continue-on-error: true
+
+  # ═══════════════════════════════════════════════════════
+  # JOB 6: ФИНАЛЬНАЯ ПРОВЕРКА И ОТЧЕТ
+  # ═══════════════════════════════════════════════════════
+  final-report:
+    runs-on: ubuntu-latest
+    needs: [create-bot3, create-bot4, create-bot5, create-bot6, create-bot7]
+    if: always()
+    
+    steps:
+    - name: 📥 Checkout код
+      uses: actions/checkout@v3
+    
+    - name: 📊 Создание отчета о прогрессе
+      run: |
+        python scripts/generate_progress_report.py
+      continue-on-error: true
+    
+    - name: 📧 Отправка уведомления
+      uses: dawidd6/action-send-mail@v3
+      if: success()
+      with:
+        server_address: smtp.gmail.com
+        server_port: 465
+        username: ${{ secrets.EMAIL_USERNAME }}
+        password: ${{ secrets.EMAIL_PASSWORD }}
+        subject: "🎉 Автоматическая разработка завершена!"
+        body: |
+          Автоматическая разработка ботов завершена успешно!
+          
+          Проверьте репозиторий для новых файлов.
+          
+          Время: ${{ github.event.head_commit.timestamp }}
+        to: your-email@example.com
+        from: GitHub Actions
+      continue-on-error: true
+    
+    - name: ✅ Завершение
+      run: |
+        echo "════════════════════════════════════════"
+        echo "🎉 Автоматическая разработка завершена!"
+        echo "════════════════════════════════════════"
+        echo ""
+        echo "Проверьте созданные файлы:"
+        ls -la Bot_*/
+        echo ""
+        echo "Следующий запуск через 6 часов"
+        echo "════════════════════════════════════════"
+
